@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Mark Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+
+        <div class="analysis-section">
+            <h2>Student Mark Analysis</h2>
+            <div class="input-form">
+                <div class="form-group">
+                    <label for="student-name">Student Name:</label>
+                    <input type="text" id="student-name" placeholder="Enter student name">
+                </div>
+                <div class="form-group">
+                    <label for="maths">Maths:</label>
+                    <input type="number" id="maths" min="0" max="100" placeholder="Enter marks">
+                </div>
+                <div class="form-group">
+                    <label for="physics">Physics:</label>
+                    <input type="number" id="physics" min="0" max="100" placeholder="Enter marks">
+                </div>
+                <div class="form-group">
+                    <label for="chemistry">Chemistry:</label>
+                    <input type="number" id="chemistry" min="0" max="100" placeholder="Enter marks">
+                </div>
+                <div class="form-group">
+                    <label for="english">English:</label>
+                    <input type="number" id="english" min="0" max="100" placeholder="Enter marks">
+                </div>
+                <button id="analyze-btn">Analyze Marks</button>
+            </div>
+
+            <div class="results" id="results" style="display: none;">
+                <h3 id="student-result-name" style="text-align: center; color: #333; margin-bottom: 20px;"></h3>
+                <div class="result-cards">
+                    <div class="result-card">
+                        <h3>Total Marks</h3>
+                        <p id="total-marks">-</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Percentage</h3>
+                        <p id="percentage">-</p>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Performance Analysis</h3>
+                    <canvas id="analysisChart"></canvas>
+                </div>
+                <div class="areas">
+                    <div class="area-section">
+                        <h4>Lacking Areas (Score < 60)</h4>
+                        <ul id="lacking-list"></ul>
+                    </div>
+                    <div class="area-section">
+                        <h4>Strong Areas (Score ≥ 60)</h4>
+                        <ul id="strong-list"></ul>
+                    </div>
+                </div>
+                <div id="status-message" class="status-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
